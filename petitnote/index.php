@@ -20,7 +20,7 @@ if(!is_file(__DIR__.'/functions.php')){
 	die(__DIR__.'/functions.php'.($en ? ' does not exist.':'がありません。'));
 }
 require_once(__DIR__.'/functions.php');
-if(!isset($functions_ver)||$functions_ver<20261128){
+if(!isset($functions_ver)||$functions_ver<20261129){
 	die($en?'Please update functions.php to the latest version.':'functions.phpを最新版に更新してください。');
 }
 
@@ -44,7 +44,7 @@ if(!isset($search_inc_ver)||$search_inc_ver<20261128){
 
 check_file(__DIR__.'/sns_share.inc.php');
 require_once(__DIR__.'/sns_share.inc.php');
-if(!isset($sns_share_inc_ver)||$sns_share_inc_ver<20260805){
+if(!isset($sns_share_inc_ver)||$sns_share_inc_ver<20261129){
 	die($en?'Please update sns_share.inc.php to the latest version.':'sns_share.inc.phpを最新版に更新してください。');
 }
 
