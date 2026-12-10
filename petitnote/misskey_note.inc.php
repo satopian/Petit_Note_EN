@@ -3,7 +3,7 @@
 //https://paintbbs.sakura.ne.jp/
 //APIを使ってお絵かき掲示板からMisskeyにノート
 
-$misskey_note_ver = 20261127;
+$misskey_note_ver = 20261210;
 
 $misskey_servers = $misskey_servers ??
 	[
@@ -106,8 +106,10 @@ class misskey_note
 		$_SESSION['current_resid'] = $first_posted_time;
 
 		set_form_display_time();
+		
+		$csp_nonce = csp_nonce();
+		
 		$admin_pass = null;
-
 		$templete = 'before_misskey_note.html';
 		include __DIR__ . '/' . $skindir . $templete;
 		exit();

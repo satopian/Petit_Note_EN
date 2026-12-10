@@ -8,7 +8,7 @@
 	<link rel="stylesheet" href="<?= h($skindir) ?>index.css?<?= h($petit_lot) ?>">
 	<?php include __DIR__ . '/parts/head_preload_css_js.html'; ?>
 	<title><?= h($boardname) ?></title>
-	<script>
+	<script nonce="<?= h($csp_nonce ?? "") ?>">
 		const setAllNsfw = <?= h(($set_all_images_to_nsfw ?? false) ? "true" : "false") ?>;
 		const select_pic = () => {
 			const paintComPreview = document.getElementById("paintcom_attach_preview");
@@ -78,6 +78,7 @@
 				select_picfile.addEventListener('change', select_pic);
 			}
 		});
+		const paintcom = true;
 	</script>
 </head>
 
@@ -94,7 +95,7 @@
 			<div class="error">
 				<?php if (!$tmps): ?>
 					<?php if ($en): ?>The images was not found.<?php else: ?>画像が見当たりません。<?php endif; ?><br>
-					<a href="#" onClick="history.back();return false;"><?php if ($en): ?>Back<?php else: ?>もどる<?php endif; ?></a>
+					<a href="#" data-action="historyback"><?php if ($en): ?>Back<?php else: ?>もどる<?php endif; ?></a>
 			</div>
 		<?php endif; ?>
 		<?php if ($tmps): ?>
@@ -111,7 +112,7 @@
 			<?php endforeach; ?>
 		</div>
 		<?php if ($aikotoba): ?>
-			<form action="./" method="POST" enctype="multipart/form-data" class="postform" id="res_form" onsubmit="return res_form_submit(event)">
+			<form action="./" method="POST" enctype="multipart/form-data" class="postform" id="res_form">
 				<div id="error_message"></div>
 				<table>
 					<tr>
@@ -187,9 +188,6 @@
 	</div>
 	<div id="bottom"></div>
 	<div id="page_top"><a class="icon-angles-up-solid"></a></div>
-	<script>
-		const paintcom = true;
-	</script>
 	<?php include __DIR__ . '/parts/footer_js.html'; ?>
 </body>
 

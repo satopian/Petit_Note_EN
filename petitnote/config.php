@@ -494,6 +494,35 @@ $check_password_input_error_count = false;
 $security_timer = 0;
 // $security_timer = 120;
 
+// Use a CSP nonce to restrict the execution of inline JavaScript.
+// Enable: true / Disable: false
+
+// $use_csp_nonce = true;
+$use_csp_nonce = false;
+
+// Note: This setting improves security, but setting it to true may cause JavaScript in your templates to stop working.
+// If you use JavaScript from external sites, such as a CDN or Google Analytics, you must also allow those domains in the setting below.
+
+// When using scripts from external services (Google Analytics, ads, CDNs, etc.)
+
+// If $use_csp_nonce = true; is set,
+// scripts from external sites that are not allowed will be blocked for security.
+// To use external scripts, such as Google Analytics or a CDN,
+// add them to the allow list in the form "https://domain-name".
+
+// Allow list
+// Separate multiple entries with commas.
+
+$csp_allow_hosts = [
+	'https://www.googletagmanager.com',
+	// 'https://www.google-analytics.com',
+	// 'https://cdn.jsdelivr.net/',
+];
+
+// References
+// HTML nonce global attribute - HTML | MDN
+// https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce
+
 /*Advanced Setting*/
 
 // days in days before automatically closing old threads
@@ -615,14 +644,6 @@ $session_name = "session_petit";
 
 // Also fetch an array of omitted replies
 // Enable: true / Disable: false
-
-// When set to false, the array of omitted replies will not be fetched, making the display faster.
-// Setting it to false requires updating to a template from v1.73.0 or later.
-// Relevant file: template/basic/parts/threads_loop.html
-// If this setting already exists from the beginning, the template is already compatible, so no changes are necessary.
-
-$fetch_articles_to_skip = false;
-// $fetch_articles_to_skip = true;
 
 // Encrypt the $pwd of the paint screen
 
