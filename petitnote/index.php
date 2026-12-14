@@ -2899,7 +2899,7 @@ function res (): void {
 	}
 
 	/** @var string $resname */
-	$resname = !empty($rresname) ? implode(($en?'-san':'さん').' ',$rresname) : ""; // レス投稿者一覧
+	$resname = !empty($rresname) ? implode(($en?'-san':'さん').' ',$rresname) : ''; // レス投稿者一覧
  
 	// レス投稿者一覧
 	//レス画面に前後のスレッドの画像一覧と次のスレッド前のスレッドのリンクを出す
