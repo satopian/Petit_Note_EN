@@ -3,8 +3,8 @@
 //https://paintbbs.sakura.ne.jp/
 //1スレッド1ログファイル形式のスレッド式画像掲示板
 
-$petit_ver='v5.00.3';
-$petit_lot='lot.20261210';
+$petit_ver='v5.01.1';
+$petit_lot='lot.20261213';
 
 $lang = ($http_langs = $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '')
   ? explode( ',', $http_langs )[0] : '';
@@ -20,7 +20,7 @@ if(!is_file(__DIR__.'/functions.php')){
 	die(__DIR__.'/functions.php'.($en ? ' does not exist.':'がありません。'));
 }
 require_once(__DIR__.'/functions.php');
-if(!isset($functions_ver)||$functions_ver<20261210){
+if(!isset($functions_ver)||$functions_ver<20261213){
 	die($en?'Please update functions.php to the latest version.':'functions.phpを最新版に更新してください。');
 }
 
@@ -1333,7 +1333,7 @@ function to_continue(): void {
 	set_form_display_time();
 	$token = get_csrf_token();
 
-	$nonce = csp_nonce();
+	$csp_nonce = csp_nonce();
 
 	$admin_pass= null;
 
@@ -2898,7 +2898,10 @@ function res (): void {
 		error($en? 'The article does not exist.':'記事がありません。');
 	}
 
-	$resname = !empty($rresname) ? implode(($en?'-san':'さん').' ',$rresname) : false; // レス投稿者一覧
+	/** @var string $resname */
+	$resname = !empty($rresname) ? implode(($en?'-san':'さん').' ',$rresname) : ""; // レス投稿者一覧
+ 
+	// レス投稿者一覧
 	//レス画面に前後のスレッドの画像一覧と次のスレッド前のスレッドのリンクを出す
 	[$next,$prev,$other_works] = res_view_other_works($resno);
 	$view_other_works = $other_works;

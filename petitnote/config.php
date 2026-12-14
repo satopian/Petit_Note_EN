@@ -555,11 +555,6 @@ $x_frame_options_deny=true;
 
 // SNS share function advanced settings
 
-// Include Mastodon and Misskey servers in the share function 
-// Include: true Do not include: false
-
-$switch_sns = true;
-// $switch_sns = false;
 
 // Servers displayed in the list when sharing on SNS
 // Example ["Display name","https://example.com (SNS server URL)"], (comma is required at the end)
