@@ -15,8 +15,8 @@ Even if an attacker manages to inject a script through XSS (cross-site scripting
 
 In `config.php`, set
 ```php
-//CSP nonceを使用してインラインのJavascriptの実行を制限する
-// する: true しない: false
+// Use a CSP nonce to restrict the execution of inline JavaScript.
+// Enable: true / Disable: false
 
 $use_csp_nonce = true;
 ```
