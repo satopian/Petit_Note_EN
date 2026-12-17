@@ -519,9 +519,11 @@ $csp_allow_hosts = [
 	// 'https://cdn.jsdelivr.net/',
 ];
 
-// References
-// HTML nonce global attribute - HTML | MDN
-// https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce
+// If you have customized the template,
+
+// please read "How to write templates when CSP nonce is enabled"
+// https://github.com/satopian/Petit_Note-EN/blob/master/README_CSP_nonce.md
+
 
 /*Advanced Setting*/
 
