@@ -522,7 +522,7 @@ $csp_allow_hosts = [
 // If you have customized the template,
 
 // please read "How to write templates when CSP nonce is enabled"
-// https://github.com/satopian/Petit_Note-EN/blob/master/README_CSP_nonce.md
+// https://github.com/satopian/Petit_Note_EN/blob/main/README_CSP_nonce_en.md
 
 
 /*Advanced Setting*/
